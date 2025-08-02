@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Vendas - Festa Julina</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Controle de Vendas - Festa Julina</h1>
+            <p>Gerencie as vendas da festa julina de maneira fácil e prática!</p>
+        </header>
+        
+        <section class="form-section">
+            <form id="sales-form">
+                <div class="product-category">
+                    <h2>Vendas Rapazes</h2>
+                    <div class="product">
+                        <img src="combo-churrasco.jpg" alt="Combo Churrasco" class="product-image">
+                        <label for="comboChurrasco">Combo Churrasco (R$14,99)</label>
+                        <div class="quantity-controls">
+                            <button type="button" onclick="adjustQuantity('comboChurrasco', -1)">-</button>
+                            <span id="comboChurrascoQty">0</span>
+                            <button type="button" onclick="adjustQuantity('comboChurrasco', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="espeto-linguica.jpg" alt="Espeto Linguiça" class="product-image">
+                        <label for="espetoLinguiça">Espeto Linguiça (R$6,99)</label>
+                        <div class="quantity-controls">
+                            <button type="button" onclick="adjustQuantity('espetoLinguiça', -1)">-</button>
+                            <span id="espetoLinguiçaQty">0</span>
+                            <button type="button" onclick="adjustQuantity('espetoLinguiça', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="espeto-carne.jpg" alt="Espeto Carne" class="product-image">
+                        <label for="espetoCarne">Espeto Carne (R$8,99)</label>
+                        <div class="quantity-controls">
+                            <button type="button" onclick="adjustQuantity('espetoCarne', -1)">-</button>
+                            <span id="espetoCarneQty">0</span>
+                            <button type="button" onclick="adjustQuantity('espetoCarne', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="copo-suco.jpg" alt="Copo de Suco" class="product-image">
+                        <label for="copoSuco">Copo de Suco (R$1,50)</label>
+                        <div class="quantity-controls">
+                            <button type="button" onclick="adjustQuantity('copoSuco', -1)">-</button>
+                            <span id="copoSucoQty">0</span>
+                            <button type="button" onclick="adjustQuantity('copoSuco', 1)">+</button>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <div class="product-category">
+                    <h2>Vendas Moças</h2>
+                    <div class="product">
+                        <img src="combo-maca.jpg" alt="Combo Maça do Amor" class="product-image">
+                        <label for="combo">Combo Maça do Amor + Canjica + Caldo (R$15,00)</label>
+                        <div class="quantity-controls">
+                            <button type="button" onclick="adjustQuantity('combo', -1)">-</button>
+                            <span id="comboQty">0</span>
+                            <button type="button" onclick="adjustQuantity('combo', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="morango-amor.jpg" alt="Morango do Amor" class="product-image">
+                        <label for="morangoDoAmor">Morango do Amor (R$10,00)</label>
+                        <div class="quantity-controls">
+                            <button type="button" onclick="adjustQuantity('morangoDoAmor', -1)">-</button>
+                            <span id="morangoDoAmorQty">0</span>
+                            <button type="button" onclick="adjustQuantity('morangoDoAmor', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="maca-amor.jpg" alt="Maça do Amor" class="product-image">
+                        <label for="macaDoAmor">Maça do Amor (R$4,00)</label>
+                        <div class="quantity-controls">
+                            <button type="button" onclick="adjustQuantity('macaDoAmor', -1)">-</button>
+                            <span id="macaDoAmorQty">0</span>
+                            <button type="button" onclick="adjustQuantity('macaDoAmor', 1)">+</button>
+                        </div>
+                    </div>
+                    <div class="product">
+                        <img src="canjica.jpg" alt="Canjica" class="product-image">
+                        <label for="canjica">Canjica (R$6,00)</label>
+                        <div class="quantity-controls">
+                            <button type="button" onclick="adjustQuantity('canjica', -1)">-</button>
+                            <span id="canjicaQty">0</span>
+                            <button type="button" onclick="adjustQuantity('canjica', 1)">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product">
+                        <img src="caldo-verde.jpg" alt="Caldo Verde" class="product-image">
+                        <label for="caldoVerde">Caldo Verde (R$6,00)</label>
+                        <div class="quantity-controls">
+                            <button type="button" onclick="adjustQuantity('caldoVerde', -1)">-</button>
+                            <span id="caldoVerdeQty">0</span>
+                            <button type="button" onclick="adjustQuantity('caldoVerde', 1)">+</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="payment-section">
+                    <h2>Pagamento Antecipado</h2>
+                    <label for="antecipado">
+                        Pago Antecipado?
+                        <select id="antecipado" onchange="toggleNameField()">
+                            <option value="não">Não</option>
+                            <option value="sim">Sim</option>
+                        </select>
+                    </label><br>
+
+                    <div id="name-section" style="display: none;">
+                        <label for="nomeReserva">Nome da reserva:</label>
+                        <input type="text" id="nomeReserva" placeholder="Digite o nome">
+                    </div>
+
+                    <h2>Forma de Pagamento</h2>
+                    <label for="pagamento">
+                        Escolha a forma de pagamento:
+                        <select id="pagamento">
+                            <option value="dinheiro">Dinheiro</option>
+                            <option value="pix">Pix</option>
+                            <option value="cartao">Cartão</option>
+                        </select>
+                    </label><br>
+
+                    <button type="button" onclick="calcularTotal()">Calcular Total</button>
+                    <button type="button" onclick="lancarVenda()">Lançar Venda</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="result-section">
+            <h2>Total de Venda: R$ <span id="total">0,00</span></h2>
+        </section>
+
+        <section class="sales-table-section">
+            <h2>Vendas Realizadas</h2>
+            <table id="sales-table">
+                <thead>
+                    <tr>
+                        <th>ID da Venda</th>
+                        <th>Produtos</th>
+                        <th>Quantidade</th>
+                        <th>Preço Unitário</th>
+                        <th>Forma de Pagamento</th>
+                        <th>Pagamento Antecipado</th>
+                        <th>Nome da Reserva</th>
+                        <th>Valor Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- As vendas serão inseridas aqui dinamicamente pelo JavaScript -->
+                </tbody>
+            </table>
+        </section>
+        
+        
+    </div>
+
+    <!-- Modal para Troco -->
+<div id="trocoModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeTrocoModal()">&times;</span>
+        <h2>Calcular Troco</h2>
+        <p><strong>Total da venda: R$ <span id="modal-total"></span></strong></p>
+        <label for="valorPago">Valor Pago em Dinheiro:</label>
+        <input type="number" id="valorPago" placeholder="Digite o valor em dinheiro">
+        <button type="button" onclick="calcularTroco()">Calcular Troco</button>
+        <p><strong>Troco: R$ <span id="troco"></span></strong></p>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
